@@ -29,6 +29,16 @@
    "AUC": 0.8094530156921838,
    "Hit@10": 0.473670177309692,
    "NDCG@10": 0.28467270930990707
+  },
+  "B: Visual kNN (CNN, K=10)": {
+   "AUC": 0.6295254908773107,
+   "Hit@10": 0.2500999866684442,
+   "NDCG@10": 0.1396224505344676
+  },
+  "B: Visual kNN (ViT, K=10)": {
+   "AUC": 0.684528258185104,
+   "Hit@10": 0.3322223703506199,
+   "NDCG@10": 0.20243660967956484
   }
  },
  "best_A_features": "vit",
@@ -68,6 +78,18 @@
    "Hit@10 cold": 0.2786,
    "popularity bias": 2.5365,
    "coverage": 0.6046
+  },
+  "B: Visual kNN (CNN, K=10)": {
+   "Hit@10 warm": 0.3202,
+   "Hit@10 cold": 0.1506,
+   "popularity bias": 1.3015,
+   "coverage": 0.4426
+  },
+  "B: Visual kNN (ViT, K=10)": {
+   "Hit@10 warm": 0.423,
+   "Hit@10 cold": 0.2035,
+   "popularity bias": 1.4656,
+   "coverage": 0.5087
   }
  },
  "hit10_by_category": {
@@ -81,6 +103,62 @@
   "Shorts": 0.3734,
   "Skirts": 0.4076,
   "Sunglasses": 0.4282
+ },
+ "best_B_features": "vit",
+ "best_B_K": 10,
+ "knn_validation": [
+  {
+   "encoder": "cnn",
+   "K": 10,
+   "AUC": 0.6302243229818262
+  },
+  {
+   "encoder": "cnn",
+   "K": 25,
+   "AUC": 0.6094366235270843
+  },
+  {
+   "encoder": "cnn",
+   "K": 50,
+   "AUC": 0.5951824856996055
+  },
+  {
+   "encoder": "cnn",
+   "K": 100,
+   "AUC": 0.5811133741245056
+  },
+  {
+   "encoder": "vit",
+   "K": 10,
+   "AUC": 0.6868622821137969
+  },
+  {
+   "encoder": "vit",
+   "K": 25,
+   "AUC": 0.6705031148457948
+  },
+  {
+   "encoder": "vit",
+   "K": 50,
+   "AUC": 0.6521534920858578
+  },
+  {
+   "encoder": "vit",
+   "K": 100,
+   "AUC": 0.6369635484050025
+  }
+ ],
+ "knn_hit10_by_category": {
+  "Coats & Jackets": 0.3868,
+  "Earrings": 0.3741,
+  "Handbags, Wallets & Cases": 0.3128,
+  "Necklaces": 0.25,
+  "Pants": 0.3269,
+  "Shirts & Tops": 0.2662,
+  "Shoes": 0.3815,
+  "Shorts": 0.2305,
+  "Skirts": 0.293,
+  "Sunglasses": 0.3086
  },
  "encoders": {
   "cnn": {
