@@ -104,6 +104,18 @@
   "Skirts": 0.4076,
   "Sunglasses": 0.4282
  },
+ "mask_A": {
+  "smallest 25%": 0.513,
+  "25-50%": 0.525,
+  "50-75%": 0.483,
+  "largest 25%": 0.374
+ },
+ "mask_B": {
+  "smallest 25%": 0.38,
+  "25-50%": 0.4,
+  "50-75%": 0.317,
+  "largest 25%": 0.232
+ },
  "best_B_features": "vit",
  "best_B_K": 10,
  "knn_validation": [
