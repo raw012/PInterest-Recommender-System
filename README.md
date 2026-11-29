@@ -8,9 +8,12 @@ Given a real-world scene (e.g., a street-style or outfit photo), we want to reco
 
 | Statistic | Value |
 |---|---|
-| Scenes | 47,739 |
+| Scenes | 29,438 |
 | Products | 38,111 |
-| Scene–product pairs | 93,274 |
+| Scene–product pairs | 72,198 |
+| Product categories | 10 |
+
+(Fashion subset, as used here.)
 
 Each record links a scene image to a product that appears in it, together with the product's bounding box in the scene:
 
@@ -63,35 +66,40 @@ def convert_to_url(signature):
 
 ## Models
 
-| Model | Signal | Notes |
-|---|---|---|
-| Random | — | Lower bound |
-| Popularity | Interaction counts | Non-personalized baseline |
-| Jaccard / co-occurrence | Interactions | Item–item similarity |
-| BPR-MF | Interactions | Latent factors; fails on unseen scenes (cold start) |
-| Pretrained CNN + cosine | Images | Zero-shot visual similarity (ResNet / CLIP features) |
-| Visual BPR | Images + interactions | Learned projection of visual features, trained with BPR (VBPR-style) |
-| + Region / category variants | Images | Scene crops from bounding boxes; category-aware scoring |
+Both methods use the same frozen image features (CLIP ResNet-101 and CLIP ViT-B/32, 512-d), the same split and the same negatives.
 
-## Results (v1, test set, 99 same-category negatives)
+| Model | Type | Scoring |
+|---|---|---|
+| Random, Popularity | Baselines | Random score / training popularity |
+| BPR-MF | Collaborative filtering | β_p + γ_s·γ_p; new scenes have no γ_s, so only the item bias remains |
+| **A: Hybrid VBPR** | Model-based | β_p + ⟨A·φ(s) + e_c, γ_p + B·φ(p)⟩ + w·φ(p); product ID factors + visual factors, ID dropout 0.5 |
+| **B: Visual kNN** | Memory-based | Σ over the K most similar training scenes of cos(φ(s), φ(s_n)) · cos(φ(p), φ(p_n)); no training, K tuned on validation |
+
+## Results (test set, 1 true product vs 99 same-category negatives)
 
 | Model | AUC | Hit@10 | NDCG@10 |
 |---|---|---|---|
-| Random | 0.500 | 0.108 | 0.048 |
-| Popularity | 0.504 | 0.321 | 0.210 |
-| BPR-MF (item bias, cold scenes) | 0.715 | 0.318 | 0.208 |
-| CLIP zero-shot (masked scene) | 0.625 | 0.227 | 0.121 |
-| **Visual BPR (CLIP + category, ours)** | **0.772** | **0.430** | **0.245** |
+| Random | 0.500 | 0.107 | 0.048 |
+| Popularity | 0.496 | 0.311 | 0.205 |
+| BPR-MF | 0.705 | 0.309 | 0.200 |
+| Visual BPR (CNN) | 0.739 | 0.347 | 0.182 |
+| Visual BPR (ViT) | 0.779 | 0.424 | 0.233 |
+| **A: Hybrid VBPR (ViT)** | **0.809** | **0.474** | **0.285** |
+| B: Visual kNN (CNN, K=10) | 0.630 | 0.250 | 0.140 |
+| B: Visual kNN (ViT, K=10) | 0.685 | 0.332 | 0.202 |
+
+Beyond accuracy: ID-only models score 0 Hit@10 on products never seen in training and recommend items about 4× more popular than the average candidate. Image features fix cold start and cover more of the catalogue; Hybrid VBPR is best on seen products (Hit@10 0.611) while Visual BPR is best on unseen ones (0.335).
 
 ## Repository Structure
 
 ```
 workbook.ipynb     # main notebook: EDA, split, models, evaluation (export -> workbook.html)
-prepare_data.py    # one-off: download images + extract CLIP ViT-B/32 features
+slides.pptx        # presentation slides
+prepare_data.py    # one-off: download images + extract CLIP features (RN101 and ViT-B/32)
 requirements.txt
 data/
   fashion.json, fashion-cat.json   # STL-Dataset (fashion subset)
-  feat_*.npy, feat_index.json      # cached CLIP features (float16)
+  feat_{cnn,vit}_*.npy, feat_index.json   # cached CLIP features (float16)
   images/                          # downloaded images (not tracked, ~1 GB)
 ```
 
@@ -99,7 +107,8 @@ data/
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python prepare_data.py        # optional: features are already in data/
+.venv/bin/python prepare_data.py --tag cnn --arch RN101 --weights openai               # optional: features are already in data/
+.venv/bin/python prepare_data.py --tag vit --arch ViT-B-32 --weights laion2b_s34b_b79k
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace workbook.ipynb
 .venv/bin/jupyter nbconvert --to html workbook.ipynb
 ```
