@@ -2,6 +2,15 @@
 
 Given a real-world scene (e.g., a street-style or outfit photo), we want to recommend fashion products that are **visually compatible** with it. This project studies the "Complete the Look" task on the Pinterest Fashion Compatibility dataset. We start from classic implicit-feedback recommenders and move to visually aware models.
 
+## Team
+
+| Member | Part |
+|---|---|
+| Gary Wang ([@garywang000](https://github.com/garywang000)) | Method B: Visual kNN (Section 6) |
+| Ray Wang ([@raw012](https://github.com/raw012)) | Method A: Hybrid VBPR (Section 5) |
+
+Sections 1-4 (task, data, baselines, image features) and 7-9 (comparison, conclusion, related work) were done together.
+
 ## Dataset
 
 **Pinterest Fashion Compatibility (STL-Dataset)**, from Kang et al., CVPR 2019.
