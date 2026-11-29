@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2f823a48">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d8cbd3f6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7837,12 +7837,12 @@ New photos have no interaction history, so this is a <strong>cold-start recommen
 </tbody>
 </table>
 <p>Both methods use the same frozen image features (a CNN and a Transformer encoder), the same split and the same evaluation.</p>
-<p><strong>Outline:</strong> 1. Task · 2. Data · 3. Baselines · 4. Image features · 5. Method A · 6. Method B · 7. Results · 8. Error analysis · 9. Related work</p>
+<p><strong>Outline:</strong> 1. Task · 2. Data · 3. Baselines · 4. Image features · 5. Method A · 6. Method B · 7. Results · 8. Error analysis · 9. Conclusion · 10. Related work</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=47133243">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8c20cc3c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7851,13 +7851,41 @@ New photos have no interaction history, so this is a <strong>cold-start recommen
 <h2 id="1.-Predictive-task">1. Predictive task<a class="anchor-link" href="#1.-Predictive-task">¶</a></h2><ul>
 <li><strong>Input:</strong> a scene photo with the target product <strong>greyed out</strong> (otherwise the model could just "see" the answer), and the product's category.</li>
 <li><strong>Output:</strong> a ranking of 100 candidate products of that category: 1 true product + 99 random negatives.</li>
-<li><strong>Metrics:</strong> <strong>AUC</strong> (quality of the whole ranking), <strong>Hit@10</strong> (is the true product in the top 10?), and <strong>NDCG@10</strong> (the higher it is ranked, the better).</li>
-<li><strong>Validity:</strong> we split by scene, so every test photo is new. The negatives come from the same category, so the model has to judge <em>style</em>, not just <em>category</em>.</li>
+<li><strong>Cold start:</strong> we split by scene, so every test photo is one the model has <strong>never seen</strong>. There is no click or purchase history for it, so a recommender cannot look up "users like this one"; it has to work from the photo itself. 41% of the test products were also never seen in training (cold products).</li>
+<li><strong>Validity:</strong> the negatives come from the same category as the true product, so the model has to judge <em>style</em>, not just <em>category</em>. All models are scored on exactly the same candidates.</li>
 </ul>
+<p><strong>Metrics.</strong> For each test photo we look at where the true product lands among its 100 candidates.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Meaning</th>
+<th>Random guessing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AUC</strong></td>
+<td>probability that the true product is scored above a random negative (the whole ranking)</td>
+<td>0.50</td>
+</tr>
+<tr>
+<td><strong>Hit@10</strong></td>
+<td>share of photos whose true product is in the top 10</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td><strong>NDCG@10</strong></td>
+<td>like Hit@10, but a hit at rank 1 counts 1, at rank 10 only 0.29</td>
+<td>0.05</td>
+</tr>
+</tbody>
+</table>
+<p>We use all three because they answer different questions. AUC checks the whole ordering (it is also the metric of the original Complete the Look paper). Hit@10 and NDCG@10 check the top of the list, which is what a user actually sees in a "Complete the Look" carousel. Accuracy or RMSE do not apply: there are no ratings, only one observed product per photo.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=07564463">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5dff95ce">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7879,7 +7907,7 @@ New photos have no interaction history, so this is a <strong>cold-start recommen
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f8b8f512">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=692a53f4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7891,7 +7919,7 @@ Each record says that a product appears in a scene photo, and gives its bounding
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=32534e3d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4ddd0b54">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7972,7 +8000,7 @@ Each record says that a product appears in a scene photo, and gives its bounding
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3b1c3300">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8cac0f04">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8006,7 +8034,7 @@ Each record says that a product appears in a scene photo, and gives its bounding
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a52ec4b3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3601a178">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8016,7 +8044,7 @@ Each record says that a product appears in a scene photo, and gives its bounding
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3accd0c3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=00bcc188">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8056,7 +8084,7 @@ Each record says that a product appears in a scene photo, and gives its bounding
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7c1ee859">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a99767c8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8066,7 +8094,7 @@ Each record says that a product appears in a scene photo, and gives its bounding
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2f910937">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d63028d6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8131,7 +8159,7 @@ Each record says that a product appears in a scene photo, and gives its bounding
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bd341aca">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=428e6454">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8140,12 +8168,13 @@ Each record says that a product appears in a scene photo, and gives its bounding
 <h2 id="3.-Baselines-(from-class)">3. Baselines (from class)<a class="anchor-link" href="#3.-Baselines-(from-class)">¶</a></h2><ul>
 <li><strong>Random:</strong> lower bound (AUC 0.5, Hit@10 about 0.10).</li>
 <li><strong>Popularity:</strong> rank products by how many training scenes they appear in.</li>
-<li><strong>BPR-MF:</strong> $f(s,p)=\beta_p+\gamma_s^\top\gamma_p$, trained with BPR. Test scenes are new, so they have no $\gamma_s$ and only the item bias $\beta_p$ is left. This is the <strong>cold-start problem</strong>.</li>
+<li><strong>BPR-MF</strong> (Bayesian Personalized Ranking with Matrix Factorization): $f(s,p)=\beta_p+\gamma_s^\top\gamma_p$, the standard model for implicit feedback from class. Each scene and product gets a learned ID vector, trained so that observed pairs score above unobserved ones. Test scenes are new, so they have no $\gamma_s$ and only the item bias $\beta_p$ is left. This is the <strong>cold-start problem</strong>: pure collaborative filtering (CF, learning only from who-interacted-with-what) cannot handle new photos.</li>
 </ul>
+<p>These are the trivial (Random, Popularity) and classic (BPR-MF) reference points from class. A useful method has to beat all three, and in particular has to beat Popularity, which is hard to beat on top-10 metrics.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8bba2f3e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2e1b9efe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8208,7 +8237,7 @@ BPR-MF                       AUC 0.7054  Hit@10 0.3092  NDCG@10 0.2003
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fb5a46de">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5e0a5ba9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8224,7 +8253,7 @@ We try two encoders, so we can check whether our conclusions depend on the featu
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c42259a9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=385ba982">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8295,7 +8324,7 @@ We try two encoders, so we can check whether our conclusions depend on the featu
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c76e137f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c19357a4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8316,7 +8345,7 @@ We try two encoders, so we can check whether our conclusions depend on the featu
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=296d783e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e1a40199">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8412,7 +8441,7 @@ We try two encoders, so we can check whether our conclusions depend on the featu
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ec31f58e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7293f8a4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8430,7 +8459,7 @@ $$f(s,p) = \sum_{n \in \mathcal{N}_K(s)} \cos(\phi(s), \phi(s_n)) \cdot \cos(\ph
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5f47afa5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=60d242b7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8579,7 +8608,58 @@ features and K chosen on validation: vit 10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1ec76f86">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5c99a1c9">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Method-A-vs-Method-B:-design-trade-offs">Method A vs Method B: design trade-offs<a class="anchor-link" href="#Method-A-vs-Method-B:-design-trade-offs">¶</a></h3><table>
+<thead>
+<tr>
+<th></th>
+<th>A: Hybrid VBPR (model-based)</th>
+<th>B: Visual kNN (memory-based)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training</td>
+<td>BPR training of the projections $A$, $B$ and ID factors</td>
+<td>none; only $K$ is chosen on validation</td>
+</tr>
+<tr>
+<td>Scoring a query</td>
+<td>one 256-d dot product per candidate</td>
+<td>similarity to all training scenes of the category, then top-$K$</td>
+</tr>
+<tr>
+<td>Memory at query time</td>
+<td>model weights only</td>
+<td>all training scene and product features</td>
+</tr>
+<tr>
+<td>Uses product IDs (CF)</td>
+<td>yes, for products seen in training</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Interpretability</td>
+<td>latent factors, hard to explain</td>
+<td>"similar outfits used similar products", easy to explain</td>
+</tr>
+<tr>
+<td>Main risk</td>
+<td>can over-fit to popular products (hence ID dropout)</td>
+<td>quality depends on whether close neighbours exist</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b0f733e3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8590,7 +8670,7 @@ features and K chosen on validation: vit 10
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5e1cc1f6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9b090992">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8615,67 +8695,67 @@ features and K chosen on validation: vit 10
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
 <style type="text/css">
-#T_5e888_row5_col0, #T_5e888_row5_col1, #T_5e888_row5_col2 {
+#T_30a16_row5_col0, #T_30a16_row5_col1, #T_30a16_row5_col2 {
   background-color: #c6efce;
 }
 </style>
-<table id="T_5e888">
+<table id="T_30a16">
 <thead>
 <tr>
 <th class="blank level0"> </th>
-<th class="col_heading level0 col0" id="T_5e888_level0_col0">AUC</th>
-<th class="col_heading level0 col1" id="T_5e888_level0_col1">Hit@10</th>
-<th class="col_heading level0 col2" id="T_5e888_level0_col2">NDCG@10</th>
+<th class="col_heading level0 col0" id="T_30a16_level0_col0">AUC</th>
+<th class="col_heading level0 col1" id="T_30a16_level0_col1">Hit@10</th>
+<th class="col_heading level0 col2" id="T_30a16_level0_col2">NDCG@10</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th class="row_heading level0 row0" id="T_5e888_level0_row0">Random</th>
-<td class="data row0 col0" id="T_5e888_row0_col0">0.500</td>
-<td class="data row0 col1" id="T_5e888_row0_col1">0.107</td>
-<td class="data row0 col2" id="T_5e888_row0_col2">0.048</td>
+<th class="row_heading level0 row0" id="T_30a16_level0_row0">Random</th>
+<td class="data row0 col0" id="T_30a16_row0_col0">0.500</td>
+<td class="data row0 col1" id="T_30a16_row0_col1">0.107</td>
+<td class="data row0 col2" id="T_30a16_row0_col2">0.048</td>
 </tr>
 <tr>
-<th class="row_heading level0 row1" id="T_5e888_level0_row1">Popularity</th>
-<td class="data row1 col0" id="T_5e888_row1_col0">0.496</td>
-<td class="data row1 col1" id="T_5e888_row1_col1">0.311</td>
-<td class="data row1 col2" id="T_5e888_row1_col2">0.205</td>
+<th class="row_heading level0 row1" id="T_30a16_level0_row1">Popularity</th>
+<td class="data row1 col0" id="T_30a16_row1_col0">0.496</td>
+<td class="data row1 col1" id="T_30a16_row1_col1">0.311</td>
+<td class="data row1 col2" id="T_30a16_row1_col2">0.205</td>
 </tr>
 <tr>
-<th class="row_heading level0 row2" id="T_5e888_level0_row2">BPR-MF</th>
-<td class="data row2 col0" id="T_5e888_row2_col0">0.705</td>
-<td class="data row2 col1" id="T_5e888_row2_col1">0.309</td>
-<td class="data row2 col2" id="T_5e888_row2_col2">0.200</td>
+<th class="row_heading level0 row2" id="T_30a16_level0_row2">BPR-MF</th>
+<td class="data row2 col0" id="T_30a16_row2_col0">0.705</td>
+<td class="data row2 col1" id="T_30a16_row2_col1">0.309</td>
+<td class="data row2 col2" id="T_30a16_row2_col2">0.200</td>
 </tr>
 <tr>
-<th class="row_heading level0 row3" id="T_5e888_level0_row3">A: Visual BPR (CNN)</th>
-<td class="data row3 col0" id="T_5e888_row3_col0">0.739</td>
-<td class="data row3 col1" id="T_5e888_row3_col1">0.347</td>
-<td class="data row3 col2" id="T_5e888_row3_col2">0.182</td>
+<th class="row_heading level0 row3" id="T_30a16_level0_row3">A: Visual BPR (CNN)</th>
+<td class="data row3 col0" id="T_30a16_row3_col0">0.739</td>
+<td class="data row3 col1" id="T_30a16_row3_col1">0.347</td>
+<td class="data row3 col2" id="T_30a16_row3_col2">0.182</td>
 </tr>
 <tr>
-<th class="row_heading level0 row4" id="T_5e888_level0_row4">A: Visual BPR (ViT)</th>
-<td class="data row4 col0" id="T_5e888_row4_col0">0.779</td>
-<td class="data row4 col1" id="T_5e888_row4_col1">0.424</td>
-<td class="data row4 col2" id="T_5e888_row4_col2">0.233</td>
+<th class="row_heading level0 row4" id="T_30a16_level0_row4">A: Visual BPR (ViT)</th>
+<td class="data row4 col0" id="T_30a16_row4_col0">0.779</td>
+<td class="data row4 col1" id="T_30a16_row4_col1">0.424</td>
+<td class="data row4 col2" id="T_30a16_row4_col2">0.233</td>
 </tr>
 <tr>
-<th class="row_heading level0 row5" id="T_5e888_level0_row5">A: Hybrid VBPR (ViT)</th>
-<td class="data row5 col0" id="T_5e888_row5_col0">0.809</td>
-<td class="data row5 col1" id="T_5e888_row5_col1">0.474</td>
-<td class="data row5 col2" id="T_5e888_row5_col2">0.285</td>
+<th class="row_heading level0 row5" id="T_30a16_level0_row5">A: Hybrid VBPR (ViT)</th>
+<td class="data row5 col0" id="T_30a16_row5_col0">0.809</td>
+<td class="data row5 col1" id="T_30a16_row5_col1">0.474</td>
+<td class="data row5 col2" id="T_30a16_row5_col2">0.285</td>
 </tr>
 <tr>
-<th class="row_heading level0 row6" id="T_5e888_level0_row6">B: Visual kNN (CNN, K=10)</th>
-<td class="data row6 col0" id="T_5e888_row6_col0">0.630</td>
-<td class="data row6 col1" id="T_5e888_row6_col1">0.250</td>
-<td class="data row6 col2" id="T_5e888_row6_col2">0.140</td>
+<th class="row_heading level0 row6" id="T_30a16_level0_row6">B: Visual kNN (CNN, K=10)</th>
+<td class="data row6 col0" id="T_30a16_row6_col0">0.630</td>
+<td class="data row6 col1" id="T_30a16_row6_col1">0.250</td>
+<td class="data row6 col2" id="T_30a16_row6_col2">0.140</td>
 </tr>
 <tr>
-<th class="row_heading level0 row7" id="T_5e888_level0_row7">B: Visual kNN (ViT, K=10)</th>
-<td class="data row7 col0" id="T_5e888_row7_col0">0.685</td>
-<td class="data row7 col1" id="T_5e888_row7_col1">0.332</td>
-<td class="data row7 col2" id="T_5e888_row7_col2">0.202</td>
+<th class="row_heading level0 row7" id="T_30a16_level0_row7">B: Visual kNN (ViT, K=10)</th>
+<td class="data row7 col0" id="T_30a16_row7_col0">0.685</td>
+<td class="data row7 col1" id="T_30a16_row7_col1">0.332</td>
+<td class="data row7 col2" id="T_30a16_row7_col2">0.202</td>
 </tr>
 </tbody>
 </table>
@@ -8690,7 +8770,7 @@ features and K chosen on validation: vit 10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=686f8e4c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7385e671">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8700,7 +8780,7 @@ features and K chosen on validation: vit 10
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=10c142ac">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=09afa13e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8830,7 +8910,7 @@ features and K chosen on validation: vit 10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c84341aa">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e78d4fd5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8845,7 +8925,7 @@ features and K chosen on validation: vit 10
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=81dea4d1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d3b1db64">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8855,10 +8935,11 @@ features and K chosen on validation: vit 10
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">cand_test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">test</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">values</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">NEG</span><span class="p">[</span><span class="s1">'test'</span><span class="p">]],</span> <span class="mi">1</span><span class="p">)</span>
 <span class="n">warm</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">train_products</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
-<span class="n">rows</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="n">rows</span><span class="p">,</span> <span class="n">all_ranks</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">{}</span>
 <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">fn</span> <span class="ow">in</span> <span class="n">scorers</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
     <span class="n">sc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">fn</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">cand_test</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
     <span class="n">rank</span> <span class="o">=</span> <span class="p">(</span><span class="n">sc</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">&gt;</span> <span class="n">sc</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">sc</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">==</span> <span class="n">sc</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">all_ranks</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">rank</span>
     <span class="n">top10</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">take_along_axis</span><span class="p">(</span><span class="n">cand_test</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="o">-</span><span class="n">sc</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[:,</span> <span class="p">:</span><span class="mi">10</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
     <span class="n">rows</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'Hit@10 warm'</span><span class="p">:</span> <span class="p">(</span><span class="n">rank</span><span class="p">[</span><span class="n">warm</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s1">'Hit@10 cold'</span><span class="p">:</span> <span class="p">(</span><span class="n">rank</span><span class="p">[</span><span class="o">~</span><span class="n">warm</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>
                   <span class="s1">'popularity bias'</span><span class="p">:</span> <span class="n">pop</span><span class="p">[</span><span class="n">top10</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">pop</span><span class="p">[</span><span class="n">cand_test</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>
@@ -8974,7 +9055,138 @@ features and K chosen on validation: vit 10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6c97fc86">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ac589789">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Reading the table.</strong></p>
+<ul>
+<li><strong>Popularity and BPR-MF never recommend a cold product</strong> (cold Hit@10 = 0): a product with no history has no score. They also push the same few products to everyone, with top-10 lists about 4× more popular than the average candidate and only 16-19% of the catalogue ever shown.</li>
+<li><strong>Image features fix this.</strong> Every visual model reaches the true product on cold items as well, with less popularity bias and roughly three times the coverage.</li>
+<li><strong>The hybrid model trades a little cold accuracy for a lot of warm accuracy.</strong> Adding product IDs raises warm Hit@10 from 0.487 to 0.611 and costs cold Hit@10 0.335 to 0.279. Overall that is a net gain, because 59% of test pairs are warm.</li>
+<li><strong>Visual kNN has the lowest popularity bias of the image methods</strong>, but lower accuracy on both warm and cold products.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=99836d19">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Are-the-differences-real?-Paired-bootstrap">Are the differences real? Paired bootstrap<a class="anchor-link" href="#Are-the-differences-real?-Paired-bootstrap">¶</a></h3><p>All models are scored on the same test queries, so we resample the 7,501 test queries 1,000 times and recompute the Hit@10 difference each time. If the 95% interval excludes 0, the gap is not due to which queries happened to land in the test set.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6fb4855f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">name</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">next</span><span class="p">(</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">all_ranks</span> <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">prefix</span><span class="p">))</span>
+<span class="n">hybrid</span><span class="p">,</span> <span class="n">visual</span><span class="p">,</span> <span class="n">knn</span> <span class="o">=</span> <span class="n">name</span><span class="p">(</span><span class="s1">'A: Hybrid'</span><span class="p">),</span> <span class="n">name</span><span class="p">(</span><span class="sa">f</span><span class="s2">"A: Visual BPR (</span><span class="si">{</span><span class="w"> </span><span class="p">{</span><span class="s1">'cnn'</span><span class="p">:</span><span class="w"> </span><span class="s1">'CNN'</span><span class="p">,</span><span class="w"> </span><span class="s1">'vit'</span><span class="p">:</span><span class="w"> </span><span class="s1">'ViT'</span><span class="p">}[</span><span class="n">best_A</span><span class="p">]</span><span class="w"> </span><span class="si">}</span><span class="s2">)"</span><span class="p">),</span> <span class="n">name</span><span class="p">(</span><span class="sa">f</span><span class="s2">"B: Visual kNN (</span><span class="si">{</span><span class="w"> </span><span class="p">{</span><span class="s1">'cnn'</span><span class="p">:</span><span class="w"> </span><span class="s1">'CNN'</span><span class="p">,</span><span class="w"> </span><span class="s1">'vit'</span><span class="p">:</span><span class="w"> </span><span class="s1">'ViT'</span><span class="p">}[</span><span class="n">best_B</span><span class="p">]</span><span class="w"> </span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">boot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">SEED</span><span class="p">)</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">test</span><span class="p">),</span> <span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">test</span><span class="p">)),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">gap</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="p">(</span><span class="n">all_ranks</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">all_ranks</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">boot</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">97.5</span><span class="p">])</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s1">'model'</span><span class="p">:</span> <span class="n">a</span><span class="p">,</span> <span class="s1">'compared with'</span><span class="p">:</span> <span class="n">b</span><span class="p">,</span> <span class="s1">'Hit@10 difference'</span><span class="p">:</span> <span class="n">d</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s1">'95% CI low'</span><span class="p">:</span> <span class="n">lo</span><span class="p">,</span> <span class="s1">'95% CI high'</span><span class="p">:</span> <span class="n">hi</span><span class="p">}</span>
+<span class="n">significance</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span><span class="n">gap</span><span class="p">(</span><span class="n">hybrid</span><span class="p">,</span> <span class="s1">'Popularity'</span><span class="p">),</span> <span class="n">gap</span><span class="p">(</span><span class="n">hybrid</span><span class="p">,</span> <span class="s1">'BPR-MF'</span><span class="p">),</span> <span class="n">gap</span><span class="p">(</span><span class="n">hybrid</span><span class="p">,</span> <span class="n">visual</span><span class="p">),</span>
+                             <span class="n">gap</span><span class="p">(</span><span class="n">hybrid</span><span class="p">,</span> <span class="n">knn</span><span class="p">),</span> <span class="n">gap</span><span class="p">(</span><span class="n">knn</span><span class="p">,</span> <span class="s1">'Popularity'</span><span class="p">)])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">significance</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[13]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>model</th>
+<th>compared with</th>
+<th>Hit@10 difference</th>
+<th>95% CI low</th>
+<th>95% CI high</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>A: Hybrid VBPR (ViT)</td>
+<td>Popularity</td>
+<td>0.164</td>
+<td>0.153</td>
+<td>0.175</td>
+</tr>
+<tr>
+<th>1</th>
+<td>A: Hybrid VBPR (ViT)</td>
+<td>BPR-MF</td>
+<td>0.165</td>
+<td>0.153</td>
+<td>0.176</td>
+</tr>
+<tr>
+<th>2</th>
+<td>A: Hybrid VBPR (ViT)</td>
+<td>A: Visual BPR (ViT)</td>
+<td>0.050</td>
+<td>0.040</td>
+<td>0.059</td>
+</tr>
+<tr>
+<th>3</th>
+<td>A: Hybrid VBPR (ViT)</td>
+<td>B: Visual kNN (ViT, K=10)</td>
+<td>0.141</td>
+<td>0.129</td>
+<td>0.155</td>
+</tr>
+<tr>
+<th>4</th>
+<td>B: Visual kNN (ViT, K=10)</td>
+<td>Popularity</td>
+<td>0.022</td>
+<td>0.009</td>
+<td>0.035</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8764c465">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8984,12 +9196,12 @@ features and K chosen on validation: vit 10
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7f1f1ff1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=391561e7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">show_recs</span><span class="p">(</span><span class="n">score_fn</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
@@ -9014,22 +9226,22 @@ features and K chosen on validation: vit 10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=921d1fe7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ed8cebfe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="8a.-Method-A-(Hybrid-VBPR):-where-it-fails">8a. Method A (Hybrid VBPR): where it fails<a class="anchor-link" href="#8a.-Method-A-(Hybrid-VBPR):-where-it-fails">¶</a></h3><p>Test scenes where Hybrid VBPR ranks the true product <strong>outside its top 10</strong>.</p>
+<h3 id="8a.-Method-A-(Hybrid-VBPR):-where-it-fails">8a. Method A (Hybrid VBPR): where it fails<a class="anchor-link" href="#8a.-Method-A-(Hybrid-VBPR):-where-it-fails">¶</a></h3><p>Each row is one test query that Hybrid VBPR gets wrong. The first image is the query photo, with the product to predict greyed out. The next five are the model's top-5 recommendations. The true product is ranked <strong>outside the top 10</strong> here, so none of them is outlined in green. The question is whether these misses are random or follow a pattern.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=755074a6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c7ed2c9e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">show_recs</span><span class="p">(</span><span class="n">score_A</span><span class="p">,</span> <span class="n">pick</span><span class="p">(</span><span class="n">rank_A</span> <span class="o">&gt;=</span> <span class="mi">10</span><span class="p">),</span> <span class="s1">'Hybrid VBPR top-5 on failure cases (true product not in top 10)'</span><span class="p">)</span>
@@ -9050,12 +9262,12 @@ features and K chosen on validation: vit 10
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0c2c80a9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=75c553c2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Two checks behind the observations: how much of the scene the mask hides, and cold vs warm products</span>
@@ -9142,7 +9354,7 @@ features and K chosen on validation: vit 10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=339a7ba3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=51f07f3b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9151,7 +9363,7 @@ features and K chosen on validation: vit 10
 <p><em>Observations (Method A):</em></p>
 <ol>
 <li><strong>Too much of the scene is hidden.</strong> In the first two failures the grey box covers most of the photo, so there is little outfit left to match. Hit@10 is about 0.51 for the three smaller mask-size quartiles but drops to 0.37 for the largest quartile.</li>
-<li><strong>Cold products.</strong> 57% of the failures are products never seen in training, although they are only 41% of the test pairs. For these products the ID factors $\gamma_p, \beta_p$ are zero and the score comes from the image alone.</li>
+<li><strong>Cold products</strong> (products that never appeared in a training scene). 57% of the failures are products never seen in training, although they are only 41% of the test pairs. For these products the ID factors $\gamma_p, \beta_p$ are zero and the score comes from the image alone.</li>
 <li><strong>Not every scene is an outfit photo.</strong> The shoe query is a collage of products, not a person wearing an outfit. The model still returns the right kind of item (summer sandals), but the scene does not point to one specific product.</li>
 <li><strong>Many misses are reasonable alternatives.</strong> The top-5 lists match the query's style and colour (neutral tops, flat sandals, structured bags). Each scene has only one labelled product, so Hit@10 counts these as errors and understates how useful the recommendations look.</li>
 </ol>
@@ -9159,7 +9371,7 @@ features and K chosen on validation: vit 10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fc0327a0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2c58182a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9170,12 +9382,12 @@ features and K chosen on validation: vit 10
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=81d0c285">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=182c8cc9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">failure</span> <span class="o">=</span> <span class="n">rank_B</span> <span class="o">&gt;=</span> <span class="mi">10</span>
@@ -9380,14 +9592,38 @@ features and K chosen on validation: vit 10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c2e3acb2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7738085e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="9.-Related-work">9. Related work<a class="anchor-link" href="#9.-Related-work">¶</a></h2><ul>
-<li><strong>Complete the Look</strong> (Kang et al., CVPR 2019) introduced this dataset. It combines global and <em>local</em> (region-level attention) compatibility on ResNet features, and evaluates with AUC and Hit@K against same-category negatives.</li>
+<h2 id="9.-Conclusion">9. Conclusion<a class="anchor-link" href="#9.-Conclusion">¶</a></h2><p><strong>Question.</strong> Can we recommend the product that completes a <em>new</em> outfit photo, with no interaction history for that photo?</p>
+<p><strong>Findings.</strong></p>
+<ol>
+<li><strong>Collaborative filtering alone fails at this cold start.</strong> BPR-MF reduces to a popularity score (Hit@10 0.309 vs 0.311 for Popularity), never recommends a product it has not seen, and shows only 16% of the catalogue.</li>
+<li><strong>Image content is what makes the task solvable.</strong> Learning on frozen image features (Visual BPR, ViT) raises Hit@10 to 0.424 and handles cold products (cold Hit@10 0.335).</li>
+<li><strong>Combining the two signals works best.</strong> Hybrid VBPR reaches Hit@10 <strong>0.474</strong>: the true product is in the top 10 for 47% of new photos, against 31% for Popularity, a 52% relative improvement. The paired bootstrap shows this gap, and the gap over Visual BPR and Visual kNN, are well outside noise.</li>
+<li><strong>Learned beats neighbourhood.</strong> With the same features, Hybrid VBPR beats Visual kNN (0.474 vs 0.332 Hit@10), but kNN needs no training, is easy to explain, and wins on 332 queries where VBPR misses.</li>
+<li><strong>Better features help both methods.</strong> ViT features beat ResNet features for both A and B.</li>
+</ol>
+<p><strong>Limitations.</strong> Each photo has only one labelled product, so many reasonable recommendations are counted as errors. The mask sometimes hides most of the outfit, and some "scenes" are product collages. The image encoders are frozen.</p>
+<p><strong>Future work.</strong> Fine-tune the encoders, attend to specific regions of the scene (as in Complete the Look), and add text features from product titles.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=171d0679">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="10.-Related-work">10. Related work<a class="anchor-link" href="#10.-Related-work">¶</a></h2><ul>
+<li><strong>Complete the Look</strong> (Kang et al., CVPR 2019) introduced this dataset. It learns global and <em>local</em> (region-level attention) compatibility on frozen ImageNet ResNet-50 features, with the same 80/10/10 scene split and same-category negatives, and reports AUC. On this dataset (their "Fashion-2") they report AUC 0.575 for Popularity, 0.611 for BPR-DAE, 0.690 for Siamese nets and <strong>0.753 for their model</strong> (cropped training images).<ul>
+<li><strong>How our results compare.</strong> The ordering matches: popularity is weak, and models that learn from images do much better. Our Hybrid VBPR reaches AUC 0.809. This is not a like-for-like comparison: we use stronger CLIP features, combine them with product IDs, and evaluate against 99 sampled negatives instead of single pairs. Our Popularity baseline is lower (0.496 vs 0.575), probably because our negatives are drawn uniformly within the category.</li>
+</ul>
+</li>
 <li><strong>Model-based:</strong> BPR (Rendle et al., UAI 2009) and VBPR (He &amp; McAuley, AAAI 2016). Method A follows this line.</li>
 <li><strong>Memory-based:</strong> item-based collaborative filtering (Sarwar et al., WWW 2001; Linden et al., Amazon, 2003). Method B follows this line, with visual similarity in place of co-purchase similarity.</li>
 <li><strong>Image encoders:</strong> ResNet (He et al., CVPR 2016), ViT (Dosovitskiy et al., ICLR 2021), and CLIP pre-training (Radford et al., ICML 2021).</li>
@@ -9397,7 +9633,7 @@ features and K chosen on validation: vit 10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3a6d3cf3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=58a3f5e6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9408,12 +9644,12 @@ features and K chosen on validation: vit 10
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e98a0e5b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=63ce6397">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">summary</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'results'</span><span class="p">:</span> <span class="n">results</span><span class="p">,</span> <span class="s1">'best_A_features'</span><span class="p">:</span> <span class="n">best_A</span><span class="p">,</span> <span class="s1">'quality'</span><span class="p">:</span> <span class="n">quality</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="n">orient</span><span class="o">=</span><span class="s1">'index'</span><span class="p">),</span>
