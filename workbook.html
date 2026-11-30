@@ -8084,6 +8084,17 @@ Each record says that a product appears in a scene photo, and gives its bounding
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f0267fca">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Label noise.</strong> The boxes come from human "Shop the Look" tags, so some are wrong. In the fourth example the product is a black denim skirt, but the box sits on the woman's shoe. The product photo also shows black sneakers, so the tagger probably matched the shoe. For such pairs the grey mask covers the wrong region and the target item stays visible in the query. We keep these pairs, as the original paper does, so our numbers stay comparable with it.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ad2f3160">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -9980,7 +9991,7 @@ features and K chosen on validation: vit 10
 <li><strong>Learned beats neighbourhood.</strong> With the same features, Hybrid VBPR beats Visual kNN (0.474 vs 0.332 Hit@10), but kNN needs no training, is easy to explain, and wins on 332 queries where VBPR misses.</li>
 <li><strong>Better features help both methods.</strong> ViT features beat ResNet features for both A and B.</li>
 </ol>
-<p><strong>Limitations.</strong> Each photo has only one labelled product, so many reasonable recommendations are counted as errors. The mask sometimes hides most of the outfit, and some "scenes" are product collages. The image encoders are frozen.</p>
+<p><strong>Limitations.</strong> Each photo has only one labelled product, so many reasonable recommendations are counted as errors. The mask sometimes hides most of the outfit, some boxes are on the wrong item (label noise), and some "scenes" are product collages. The image encoders are frozen.</p>
 <p><strong>Future work.</strong> Fine-tune the encoders, attend to specific regions of the scene (as in Complete the Look), and add text features from product titles.</p>
 </div>
 </div>
