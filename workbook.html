@@ -7804,7 +7804,7 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Complete-the-Look:-Learned-vs.-Similarity-based-Recommendation-on-Pinterest">Complete the Look: Learned vs. Similarity-based Recommendation on Pinterest<a class="anchor-link" href="#Complete-the-Look:-Learned-vs.-Similarity-based-Recommendation-on-Pinterest">¶</a></h1><p><strong>Question.</strong> A user is looking at an outfit photo (a <em>scene</em>). Which <em>product</em> (shoes, bag, ...) goes with it?
 New photos have no interaction history, so this is a <strong>cold-start recommendation</strong> problem that has to be solved from image content.</p>
-<p><strong>What we compare: two recommendation methods on the same image features.</strong></p>
+<p><strong>What we compare: two recommendation methods on the same image features.</strong> VBPR stands for <strong>Visual Bayesian Personalized Ranking</strong>; "Hybrid" means it uses both images and item IDs.</p>
 <table>
 <thead>
 <tr>
@@ -8408,7 +8408,7 @@ We try two encoders, so we can check whether our conclusions depend on the featu
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-Method-A:-Hybrid-VBPR-(model-based)">5. Method A: Hybrid VBPR (model-based)<a class="anchor-link" href="#5.-Method-A:-Hybrid-VBPR-(model-based)">¶</a></h2><p>We follow <strong>VBPR</strong> (He &amp; McAuley, 2016), the visual extension of BPR from class. Each product is described by <strong>both</strong> a collaborative part (ID latent factors) and a content part (visual factors):</p>
+<h2 id="5.-Method-A:-Hybrid-VBPR-(model-based)">5. Method A: Hybrid VBPR (model-based)<a class="anchor-link" href="#5.-Method-A:-Hybrid-VBPR-(model-based)">¶</a></h2><p>We follow <strong>VBPR, Visual Bayesian Personalized Ranking</strong> (He &amp; McAuley, 2016), the visual extension of BPR (Bayesian Personalized Ranking) from class. We call our version <strong>Hybrid</strong> VBPR because it combines images with item IDs. Each product is described by <strong>both</strong> a collaborative part (ID latent factors) and a content part (visual factors):</p>
 <p>$$f(s,p) \;=\; \underbrace{\beta_p}_{\text{item bias}} \;+\; \big\langle\, \underbrace{A\,\phi(s) + e_{c}}_{\text{scene "preference" vector}},\;\; \underbrace{\gamma_p}_{\text{ID factors (CF)}} + \underbrace{B\,\phi(p)}_{\text{visual factors}} \,\big\rangle \;+\; w^\top\phi(p)$$</p>
 <ul>
 <li><strong>Scene side (user side):</strong> every test scene is new, so it has no ID. Its preference vector is computed from its image, $A\phi(s)$, plus a category embedding $e_c$ ("which <strong>shoes</strong> go with this outfit?"). This is how content solves user-side cold start.</li>
