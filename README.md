@@ -2,13 +2,6 @@
 
 Given a real-world scene (e.g., a street-style or outfit photo), we want to recommend fashion products that are **visually compatible** with it. This project studies the "Complete the Look" task on the Pinterest Fashion Compatibility dataset. We start from classic implicit-feedback recommenders and move to visually aware models.
 
-**In short:** we hide one item in an outfit photo and ask the model to pick the real item out of 100 candidates from the same category. Every test photo is new, and 41% of the correct items never appear in training, so models have to rely on the images rather than on past interactions. We compare two methods built on frozen CLIP image features:
-
-- **Method A: Hybrid VBPR** (Visual Bayesian Personalized Ranking). A learned model that combines image features with item IDs and uses ID dropout. It is our best model, with AUC 0.809 and Hit@10 0.474.
-- **Method B: Visual kNN.** A training-free model that finds similar past photos and recommends items that look like the ones worn in them. It reaches AUC 0.685 and Hit@10 0.332.
-
-Both methods beat the ID-only baselines (BPR-MF and Popularity, Hit@10 about 0.31), which cannot recommend items they have never seen. Full details are in [`workbook.ipynb`](workbook.ipynb) / [`workbook.html`](workbook.html).
-
 ## Team
 
 | Member | Part |
